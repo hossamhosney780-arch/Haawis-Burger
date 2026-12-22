@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>برجر هاوس المنصورة</title><style>
+body{font-family:Arial;background:#111;color:#fff;margin:0;padding:15px 15px 90px}
+.hero img{width:100%;height:230px;object-fit:cover;border-radius:20px}
+h1{color:#ff8c1a;margin:10px 0 5px}.sub{color:#ccc}
+.cat{color:#ff8c1a;margin:25px 0 10px}
+.item{background:#1e1e1e;border-radius:18px;padding:12px;margin:10px 0;display:flex;gap:12px;align-items:center}
+.item img{width:80px;height:80px;object-fit:cover;border-radius:14px}
+.item b{display:block}.item p{color:#aaa;margin:4px 0;font-size:13px}
+.price{color:#ff8c1a;font-weight:bold}
+.add{margin-right:auto;background:#ff8c1a;color:#fff;border:0;padding:10px 16px;border-radius:50px;font-weight:bold}
+.cart{background:#fff;color:#222;border-radius:20px;padding:15px;margin-top:25px}
+.order{position:fixed;bottom:12px;right:12px;left:12px;background:#25d366;color:#fff;text-align:center;padding:16px;border-radius:50px;font-weight:bold;text-decoration:none}
+</style></head><body>
+<div class="hero"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900">
+<h1>🍔 برجر هاوس المنصورة</h1><p class="sub">⭐ 4.9 (2,340 تقييم) • شارع الجمهورية • يومياً 12 ظهراً - 2 فجراً<br>توصيل 25 جنيه • الطلب فوق 300 التوصيل مجاناً</p></div>
+<div id="menu"></div>
+<div class="cart"><h3>🛒 عربة الطلبات</h3><div id="cart">لسه مفيش طلبات، دوس إضافة على اللي يعجبك</div></div>
+<a class="order" id="order" href="#">💬 إتمام الطلب على واتساب</a>
+<script>
+const data={
+"🍔 برجر لحم":[["برجر كلاسيك","لحم بقري وخس وطماطم وصوص خاص",120,"photo-1568901346375-23c9450c58cd"],["تشيز برجر","جبنة شيدر سايحة وصوص جبنة",150,"photo-1571091718767-18b5b1457add"],["دبل برجر","قطعتين لحم وجبنة مضاعفة",210,"photo-1553979459-d2229ba7433b"],["برجر مشروم","مشروم سوتيه وجبنة سويسرية",175,"photo-1550547660-d9450f859349"],["برجر باربكيو","صوص باربكيو وبصل مكرمل",170,"photo-1594212699903-ec8a3eca50f5"],["برجر حار","هالبينو وصوص حار",165,"photo-1520072959219-c595dc870360"]],
+"🍗 برجر فراخ":[["تشيكن برجر","فراخ مقرمشة وصوص ثومية",110,"photo-1606755962773-d324e0a13086"],["تشيكن سبايسي","فراخ حارة وخس",125,"photo-1562967914-608f82629710"],["تشيكن تشيز","فراخ وجبنة شيدر",135,"photo-1610614819513-58e34989848b"],["رانش تشيكن","صوص رانش وجبنة",140,"photo-1626082927389-6cd097cdc6ec"],["زنجر","فراخ مقرمشة حارة جداً",145,"photo-1569058242253-92a9c755a0ec"]],
+"🍟 بطاطس ومقبلات":[["بطاطس عادية","بطاطس مقرمشة بالملح",45,"photo-1573080496219-bb080dd4f877"],["بطاطس بالجبنة","صوص جبنة سايح",65,"photo-1585109649139-366815a0d713"],["بطاطس رانش","صوص رانش وجبنة",70,"photo-1630384060421-cb20d0e0649d"],["أصابع موتزاريلا","6 قطع مع صوص",80,"photo-1531749668029-2db88e4276c7"],["حلقات بصل","مقرمشة مع صوص",55,"photo-1639024471283-03518883512d"]],
+"🥤 مشروبات وحلويات":[["كوكاكولا","كانز 330 مل",25,"photo-1554866585-cd94860890b7"],["ميلك شيك شوكولاتة","آيس كريم وشوكولاتة",70,"photo-1572490122747-3968b75cc699"],["ميلك شيك فراولة","فراولة طبيعية",70,"photo-1577805947697-89e18249d767"],["تشيز كيك","قطعة تشيز كيك",85,"photo-1533134242443-d4fd215305ad"],["براونيز","براونيز بالشوكولاتة",60,"photo-1606313564200-e75d5e30476c"]],
+"👨‍👩‍👧 وجبات عائلية":[["وجبة عائلية 4 أفراد","4 برجر + 4 بطاطس + لتر كولا",450,"photo-1550547660-d9450f859349"],["بوكس الصحاب","6 ساندويتش + بطاطس عائلية",620,"photo-1504674900247-0877df9cc836"],["وجبة أطفال","برجر صغير + بطاطس + عصير + لعبة",95,"photo-1561758033-d89a9ad46330"]]};
+let cart={},menu=document.getElementById('menu');
+for(let c in data){menu.innerHTML+=`<h2 class="cat">${c}</h2>`;
+data[c].forEach(i=>{menu.innerHTML+=`<div class="item"><img src="https://images.unsplash.com/${i[3]}?w=300"><div><b>${i[0]}</b><p>${i[1]}</p><span class="price">${i[2]} جنيه</span></div><button class="add" onclick="add('${i[0]}',${i[2]})">+ إضافة</button></div>`})}
+function add(n,p){cart[n]=cart[n]||{p,q:0};cart[n].q++;show()}
+function show(){let t=0,s='';for(let n in cart){let i=cart[n];t+=i.p*i.q;s+=`${n} × ${i.q} = ${i.p*i.q} جنيه<br>`}
+let d=t>=300?0:25;document.getElementById('cart').innerHTML=s+`<hr>المجموع: ${t} جنيه<br>التوصيل: ${d} جنيه<br><b>الإجمالي: ${t+d} جنيه</b>`;
+document.getElementById('order').href='https://wa.me/201044748578?text='+encodeURIComponent('طلب جديد من برجر هاوس:\n'+s.replaceAll('<br>','\n')+'الإجمالي: '+(t+d)+' جنيه')}
+</script></body></html>
